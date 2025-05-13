@@ -1,0 +1,19 @@
+package com.ChatApp.ChatApplicationProject.dto.request;
+
+
+import lombok.*;
+import lombok.experimental.FieldDefaults;
+
+import java.util.List;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
+public class UserUpdateRequest
+{
+    String password;
+    String fullName;
+    List<String> roles;
+}
