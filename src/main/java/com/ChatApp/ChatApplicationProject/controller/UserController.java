@@ -4,6 +4,7 @@ import com.ChatApp.ChatApplicationProject.dto.response.ApiResponse;
 import com.ChatApp.ChatApplicationProject.dto.request.UserCreateRequest;
 import com.ChatApp.ChatApplicationProject.dto.request.UserUpdateRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.UserResponse;
+import com.ChatApp.ChatApplicationProject.dto.response.UserSearchResponse;
 import com.ChatApp.ChatApplicationProject.service.UserService;
 import jakarta.validation.Valid;
 import lombok.AccessLevel;
@@ -45,8 +46,8 @@ public class UserController {
 
     //Get User by Id
     @GetMapping("/{id}")
-    ApiResponse<UserResponse> getUserById(@PathVariable("id") String userId) {
-        return ApiResponse.<UserResponse>builder()
+    ApiResponse<UserSearchResponse> getUserById(@PathVariable("id") String userId) {
+        return ApiResponse.<UserSearchResponse>builder()
                 .result(userService.getUserById(userId))
                 .build();
     }
@@ -54,8 +55,6 @@ public class UserController {
     //Get Info User
     @GetMapping("/info")
     ApiResponse<UserResponse> getInfo() {
-        log.info(">>> Called GET /users/info in controller");
-        System.out.println("=== Vô controller rồi nè ===");
         return ApiResponse.<UserResponse>builder()
                 .result(userService.getInfo())
                 .build();
@@ -72,5 +71,21 @@ public class UserController {
     String deleteUser(@PathVariable("id") String userId) {
         userService.deleteUser(userId);
         return "Đã xóa user";
+    }
+
+    //Search user
+    @GetMapping("/search")
+    ApiResponse<List<UserSearchResponse>> searchUsers(@RequestParam("username") String fullName) {
+        return ApiResponse.<List<UserSearchResponse>>builder()
+                .result(userService.searchUsers(fullName))
+                .build();
+    }
+
+    //Get ONLINE User
+    @GetMapping("/active")
+    ApiResponse<List<UserSearchResponse>> getOnlineUsers(){
+        return ApiResponse.<List<UserSearchResponse>>builder()
+                .result(userService.getOnlineUsers())
+                .build();
     }
 }

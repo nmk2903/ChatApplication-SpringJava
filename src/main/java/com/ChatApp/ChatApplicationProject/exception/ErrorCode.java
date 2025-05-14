@@ -14,6 +14,8 @@ public enum ErrorCode {
     USER_KHONG_TON_TAI(1004, "User không tồn tại", HttpStatus.NOT_FOUND),
     USER_KHONG_XAC_THUC(1005, "User không xác thực được", HttpStatus.UNAUTHORIZED),
     USER_KHONG_CO_QUYEN(1006, "User không có quyen", HttpStatus.FORBIDDEN),
+    GROUP_KHONG_TON_TAI(1007, "Group không tồn tại nha ní", HttpStatus.NOT_FOUND),
+    SAI_TRUONG_DU_LIEU(1008, "Kiểm tra trường dữ liệu đúng chính xác với từng từ trong RequestModel", HttpStatus.BAD_REQUEST)
     ;
 
     ErrorCode(int code, String message, HttpStatus httpStatus) {

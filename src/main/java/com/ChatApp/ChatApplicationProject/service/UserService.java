@@ -3,8 +3,10 @@ package com.ChatApp.ChatApplicationProject.service;
 import com.ChatApp.ChatApplicationProject.dto.request.UserCreateRequest;
 import com.ChatApp.ChatApplicationProject.dto.request.UserUpdateRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.UserResponse;
+import com.ChatApp.ChatApplicationProject.dto.response.UserSearchResponse;
 import com.ChatApp.ChatApplicationProject.entity.User;
 import com.ChatApp.ChatApplicationProject.enums.Role;
+import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import com.ChatApp.ChatApplicationProject.exception.AppException;
 import com.ChatApp.ChatApplicationProject.exception.ErrorCode;
 import com.ChatApp.ChatApplicationProject.mapper.UserMapper;
@@ -44,6 +46,7 @@ public class UserService {
         HashSet<String> roles = new HashSet<>();
         roles.add(Role.USER.name());
 
+        u.setStatus(UserStatus.ONLINE);
         //u.setRoles(roles);
 
         return userMapper.toUserResponse(userRepository.save(u));
@@ -75,11 +78,23 @@ public class UserService {
                 .map(userMapper::toUserResponse).toList();
     }
 
-    //POST: Kiểm tra sau khi Method thực hiện
-    @PostAuthorize("returnObject.username == authentication.name")
-    public UserResponse getUserById(String id) {
-        return userMapper.toUserResponse(userRepository.findById(id)
+//    //POST: Kiểm tra sau khi Method thực hiện
+//    @PostAuthorize("returnObject.username == authentication.name")
+//    public UserResponse getUserById(String id) {
+//        return userMapper.toUserResponse(userRepository.findById(id)
+//                .orElseThrow(() -> new RuntimeException("Không tìm thấy User")));
+//    }
+
+    public UserSearchResponse getUserById(String id) {
+        return userMapper.toUserSearchResponse(userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy User")));
+    }
+
+    public UserSearchResponse userDisconnected(String id) {
+        var u = userRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.USER_KHONG_TON_TAI));
+        u.setStatus(UserStatus.OFFLINE);
+        return userMapper.toUserSearchResponse(userRepository.save(u));
     }
 
     //Spring Sec: Khi mot request dang nhap thanh cong, thong tin se duoc luu tru trong SecurityContextHolder
@@ -94,4 +109,15 @@ public class UserService {
         return userMapper.toUserResponse(u);
     }
 
+    //Search user
+    public List<UserSearchResponse> searchUsers(String fullName) {
+        var users = userRepository.findByFullNameContainingIgnoreCase(fullName);
+        return users.stream().map(userMapper::toUserSearchResponse).toList();
+    }
+
+    //Get online user
+    public List<UserSearchResponse> getOnlineUsers() {
+        var users = userRepository.findByStatus(UserStatus.ONLINE);
+        return users.stream().map(userMapper::toUserSearchResponse).toList();
+    }
 }

@@ -5,6 +5,7 @@ import com.ChatApp.ChatApplicationProject.dto.request.TokenRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.AuthResponse;
 import com.ChatApp.ChatApplicationProject.dto.response.TokenResponse;
 import com.ChatApp.ChatApplicationProject.entity.User;
+import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import com.ChatApp.ChatApplicationProject.exception.AppException;
 import com.ChatApp.ChatApplicationProject.exception.ErrorCode;
 import com.ChatApp.ChatApplicationProject.repository.UserRepository;
@@ -72,6 +73,10 @@ public class AuthService {
         }
 
         var token = generateToken(u);
+
+        //Sau khi dang nhap thi set online cho user
+        u.setStatus(UserStatus.ONLINE);
+        userRepository.save(u);
 
         return AuthResponse.builder()
                 .token(token)

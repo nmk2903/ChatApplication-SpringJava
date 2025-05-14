@@ -3,6 +3,7 @@ package com.ChatApp.ChatApplicationProject.mapper;
 import com.ChatApp.ChatApplicationProject.dto.request.UserCreateRequest;
 import com.ChatApp.ChatApplicationProject.dto.request.UserUpdateRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.UserResponse;
+import com.ChatApp.ChatApplicationProject.dto.response.UserSearchResponse;
 import com.ChatApp.ChatApplicationProject.entity.Role;
 import com.ChatApp.ChatApplicationProject.entity.User;
 import java.util.LinkedHashSet;
@@ -46,9 +47,26 @@ public class UserMapperImpl implements UserMapper {
         if ( set != null ) {
             userResponse.roles( new LinkedHashSet<Role>( set ) );
         }
+        userResponse.status( user.getStatus() );
         userResponse.username( user.getUsername() );
 
         return userResponse.build();
+    }
+
+    @Override
+    public UserSearchResponse toUserSearchResponse(User user) {
+        if ( user == null ) {
+            return null;
+        }
+
+        UserSearchResponse.UserSearchResponseBuilder userSearchResponse = UserSearchResponse.builder();
+
+        userSearchResponse.fullName( user.getFullName() );
+        userSearchResponse.id( user.getId() );
+        userSearchResponse.status( user.getStatus() );
+        userSearchResponse.username( user.getUsername() );
+
+        return userSearchResponse.build();
     }
 
     @Override

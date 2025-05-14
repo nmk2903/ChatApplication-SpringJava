@@ -4,8 +4,11 @@ server:
     context-path: /api
 
 spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
   datasource:
-    url: "jdbc:mysql://localhost:3306/test"
+    url: "jdbc:mysql://localhost:3306/chatapp"
     username: root
     password: root
   jpa:
@@ -14,3 +17,5 @@ spring:
     show-sql: true
 jwt:
   key: "HQtBHGsrLPuES5MRSqjcvDvz5pq22YPg1EVS/4NU2+EnsTqRs/WMlaggIgM0HkVV"
+fe:
+  path: "127.0.0.1:5500"

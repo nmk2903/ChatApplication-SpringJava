@@ -1,6 +1,7 @@
 package com.ChatApp.ChatApplicationProject.exception;
 
 import com.ChatApp.ChatApplicationProject.dto.response.ApiResponse;
+import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -64,4 +65,18 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.badRequest().body(response);
     }
+
+//    //Return loi sai truong du lieu
+//    @ExceptionHandler(UnrecognizedPropertyException.class)
+//    public ResponseEntity<ApiResponse> handleUnrecognizedProperty(UnrecognizedPropertyException e) {
+//        String unknownField = e.getPropertyName();
+//
+//        ApiResponse response = ApiResponse.builder()
+//                .result("Trường không hợp lệ: " + unknownField)
+//                .build();
+//
+//        return ResponseEntity
+//                .badRequest()
+//                .body(response);
+//    }
 }

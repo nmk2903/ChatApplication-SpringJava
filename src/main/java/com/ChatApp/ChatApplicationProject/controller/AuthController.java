@@ -29,6 +29,7 @@ public class AuthController {
     @PostMapping("/login")
     ApiResponse<AuthResponse> login(@RequestBody AuthRequest request){
         var flag = authService.authenticate(request);
+
         return ApiResponse.<AuthResponse>builder()
                 .result(flag)
                 .build();

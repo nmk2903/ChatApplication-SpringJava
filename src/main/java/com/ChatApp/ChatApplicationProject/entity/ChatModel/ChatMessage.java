@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDateTime;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,8 +17,8 @@ public class ChatMessage {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
-    String senderId;
     String content;
+    LocalDateTime sentAt;
 
     //1 tin nhan thuoc ve 1 group chat
     @ManyToOne
@@ -25,6 +27,8 @@ public class ChatMessage {
 
     //1 tin nhan thuoc ve 1 user
     @ManyToOne
-    @JoinColumn(name = "user_id")
-    User user;
+    @JoinColumn(name = "sender_id")
+    User senderId;
+
+
 }

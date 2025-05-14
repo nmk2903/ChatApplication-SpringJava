@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -23,7 +24,8 @@ import javax.crypto.spec.SecretKeySpec;
 @EnableMethodSecurity
 public class SecurityConfig {
 
-    private final String[] PUBLIC_URL = {"/users", "/auth/token", "/auth/login", "/ws/**"};
+    private final String[] PUBLIC_URL =
+            {"/users", "/auth/token", "/auth/login", "/ws/**", "/ws/info/**", "/topic"};
 
     @Value("${jwt.key}")
     private String CHU_KY;
@@ -31,9 +33,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
-                .cors(cors -> cors.configure(httpSecurity))
+                .cors(Customizer.withDefaults())
+                //.cors(cors -> cors.configure(httpSecurity))
                 .authorizeHttpRequests(request ->
                 request
+                        .requestMatchers("/ws/**", "/ws/info/**", "/topic/**").permitAll()
                         .requestMatchers(HttpMethod.POST, PUBLIC_URL).permitAll()
                         .anyRequest().authenticated());
 

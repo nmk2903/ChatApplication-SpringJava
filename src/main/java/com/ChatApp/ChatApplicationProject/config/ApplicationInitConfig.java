@@ -2,6 +2,7 @@ package com.ChatApp.ChatApplicationProject.config;
 
 import com.ChatApp.ChatApplicationProject.entity.User;
 import com.ChatApp.ChatApplicationProject.enums.Role;
+import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import com.ChatApp.ChatApplicationProject.repository.UserRepository;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,7 @@ public class ApplicationInitConfig {
                 User u = User.builder()
                         .username("admin")
                         .password(passwordEncoder.encode("123"))
+                        .status(UserStatus.ONLINE)
                         //.roles(roles)
                         .build();
                 userRepository.save(u);

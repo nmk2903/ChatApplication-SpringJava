@@ -1,6 +1,7 @@
 package com.ChatApp.ChatApplicationProject.dto.response;
 
 import com.ChatApp.ChatApplicationProject.entity.Role;
+import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -16,4 +17,5 @@ public class UserResponse {
     String username;
     String fullName;
     Set<Role> roles;
+    UserStatus status;
 }
