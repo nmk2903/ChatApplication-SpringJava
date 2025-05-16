@@ -12,9 +12,9 @@ import java.time.LocalDateTime;
 @Data
 @Builder
 public class ChatMessageResponse {
-    String senderId;
-    String receiverId;
+    String id;
     String content;
-    String groupId;
     LocalDateTime sentAt;
+    String groupId;
+    String senderId;
 }

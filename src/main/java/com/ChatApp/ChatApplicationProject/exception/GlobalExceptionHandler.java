@@ -1,7 +1,6 @@
 package com.ChatApp.ChatApplicationProject.exception;
 
 import com.ChatApp.ChatApplicationProject.dto.response.ApiResponse;
-import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,7 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = Exception.class)
-    ResponseEntity<ApiResponse> handlingRuntimeException(RuntimeException e) {
+    ResponseEntity<ApiResponse> handlingRuntimeException(Exception e) {
         ApiResponse response = new ApiResponse();
 
         response.setCode(ErrorCode.LOI_LA.getCode());

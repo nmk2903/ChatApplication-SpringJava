@@ -3,7 +3,9 @@ package com.ChatApp.ChatApplicationProject.entity.ChatModel;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.springframework.data.annotation.CreatedDate;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @Data
@@ -19,6 +21,8 @@ public class GroupChat {
     String groupName;
     boolean isGroup;
 
+    @CreatedDate
+    LocalDateTime createdDate;
     //1 group chat co nhieu tin nhan, cascade se giup khi xoa group chat thi xoa message trong group chat
     @OneToMany(mappedBy = "groupChat", cascade = CascadeType.ALL)
     Set<ChatMessage> messages;

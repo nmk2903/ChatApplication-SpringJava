@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -25,4 +27,11 @@ WHERE g.isGroup = false
   AND SIZE(g.members) = 2
 """)
     Optional<GroupChat> findPrivateChatBetween(@Param("userId1") String userId1, @Param("userId2") String userId2);
+
+    @Query("""
+    SELECT g FROM GroupChat g
+    JOIN g.members m
+    WHERE m.user.id = :userId
+""")
+    List<GroupChat> findGroupChatsByUserId(@Param("userId") String userId);
 }

@@ -99,7 +99,6 @@ public class UserService {
 
     //Spring Sec: Khi mot request dang nhap thanh cong, thong tin se duoc luu tru trong SecurityContextHolder
     public UserResponse getInfo() {
-        log.info("Controller");
         var context = SecurityContextHolder.getContext();
         String name = context.getAuthentication().getName();
 
