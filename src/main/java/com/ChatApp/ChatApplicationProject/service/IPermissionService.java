@@ -12,10 +12,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+public interface IPermissionService  {
+    public PermissionResponse create(PermissionRequest request);
+    public List<PermissionResponse>getAllPermissions();
+    public void delete(String name);
+}
+
 @Service
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class PermissionService {
+class PermissionService implements IPermissionService {
     PermissionRepository permissionRepository;
     PermissionMapper permissionMapper;
 

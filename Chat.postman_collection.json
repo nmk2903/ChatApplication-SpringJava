@@ -1,0 +1,887 @@
+{
+	"info": {
+		"_postman_id": "2099a8ed-b47d-4bbe-90d6-a9adbc379019",
+		"name": "Chat",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44525729",
+		"_collection_link": "https://minhkhoinguyen-9055105.postman.co/workspace/Minh-Khoi-Nguyen's-Workspace~7b1c6861-20f4-4300-8f67-b8d54e0eb7d0/collection/44525729-2099a8ed-b47d-4bbe-90d6-a9adbc379019?action=share&source=collection_link&creator=44525729"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"123\",\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/auth/login",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"123\",\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/auth/token",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"token"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Permission",
+			"item": [
+				{
+					"name": "CreatePermission",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiYWRtaW4iLCJleHAiOjE3NDcxMDU4ODIsImlhdCI6MTc0NzEwMjI4Miwic2NvcGUiOiIifQ.6i5OPhCuuZ1iicEKp6cznl9hnkI2OXFvF9IrPs_6YqlYFZB5XjiOlj7yxtIvVysWeUveM9jE35_O2IT7VZqymA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"CREATE_DATA\",\r\n    \"description\":\"Quyen tao Data\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/permissions",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"permissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAllPermisison",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "DeletePermission",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Role",
+			"item": [
+				{
+					"name": "CreateRole",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiYWRtaW4iLCJleHAiOjE3NDcxMDU4ODIsImlhdCI6MTc0NzEwMjI4Miwic2NvcGUiOiIifQ.6i5OPhCuuZ1iicEKp6cznl9hnkI2OXFvF9IrPs_6YqlYFZB5XjiOlj7yxtIvVysWeUveM9jE35_O2IT7VZqymA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"ADMIN\",\r\n    \"description\":\"Role cua admin\"\r\n    \r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/roles",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"roles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Roles",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Roles",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiYWRtaW4iLCJleHAiOjE3NDcxMDU4ODIsImlhdCI6MTc0NzEwMjI4Miwic2NvcGUiOiIifQ.6i5OPhCuuZ1iicEKp6cznl9hnkI2OXFvF9IrPs_6YqlYFZB5XjiOlj7yxtIvVysWeUveM9jE35_O2IT7VZqymA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"ADMIN\",\r\n    \"description\":\"Role cua admin\"\r\n    \r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/roles/",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"roles",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateRoles",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "AddRoleToUser",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTkzOTUzLCJpYXQiOjE3NDc5OTAzNTMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.zcJUptmAnDPSOUwMRRloheMpXTjo3cRHp_JNy2WKTnJG6EB6y7hFc-EuB1P_CRDuqOJtUXQxDaKUnnfFpjXmOA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userId\": \"8269377b-ada7-422b-b719-eb713e0c6342\",\r\n    \"roles\":[\"VERIFIED_USER\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/roles/add-role-to-user",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"roles",
+								"add-role-to-user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Role From User",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/api/roles/add-role-to-user",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"roles",
+								"add-role-to-user"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "SignUp",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\": \"Putin\",\r\n    \"password\": \"123\",\r\n    \"fullName\": \"Vl Putin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/users",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Putin",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"userName\": \"Putin\",\r\n    \"password\": \"123\",\r\n    \"fullName\": \"Vl Putin\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:8080/api/users",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"users"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						},
+						{
+							"name": "Trump",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"username\": \"Trump\",\r\n    \"password\": \"123\",\r\n    \"fullName\": \"DN Trump\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:8080/api/users",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"users"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				},
+				{
+					"name": "GetInfoByToken",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\": \"Putin\",\r\n    \"password\": \"1234\",\r\n    \"fullName\": \"Vl Putin\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/users/7c040450-085a-406c-b82e-fd0f4018bf68",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"7c040450-085a-406c-b82e-fd0f4018bf68"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All User",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By Id",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteUserById",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\": \"Putin\",\r\n    \"password\": \"123\",\r\n    \"fullName\": \"Vl Putin\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/users/cf457e7c-c961-4fe3-a7be-8ad30242e58e",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"users",
+								"cf457e7c-c961-4fe3-a7be-8ad30242e58e"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SearchUser",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Chat",
+			"item": [
+				{
+					"name": "Get User Active",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "getLastestGroupChat",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "getMessageHistory",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "getMessageHistory Paging",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Edit message",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTgwNDIzLCJpYXQiOjE3NDc5NzY4MjMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.TNPtca2LXAZmBGn6NZjFZQaaAo6EleywzoQKsO3F3mMlijHsv2bvGoFCjltV7-fxq1ExIOScyghZ86SKPPbjIQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"ĐÃ SỬA\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/chat/e7a145eb-c412-4149-a08c-fe8c84f3387a",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"e7a145eb-c412-4149-a08c-fe8c84f3387a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Thu hồi tin nhắn",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTgwNDIzLCJpYXQiOjE3NDc5NzY4MjMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.TNPtca2LXAZmBGn6NZjFZQaaAo6EleywzoQKsO3F3mMlijHsv2bvGoFCjltV7-fxq1ExIOScyghZ86SKPPbjIQ",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"ĐÃ SỬA\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/chat/e7a145eb-c412-4149-a08c-fe8c84f3387a",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"chat",
+								"e7a145eb-c412-4149-a08c-fe8c84f3387a"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "GroupChat",
+			"item": [
+				{
+					"name": "Create Group Chat",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Test Group Chat\",\r\n    \"userIds\": [\r\n        \"f76b10a9-2aa5-4ead-a241-afc15d16a161\",\r\n        \"1fbdaf19-8ff9-4a72-94f4-6780695859bf\",\r\n        \"f53629c3-86d6-4c07-b4ed-f67d9b0b7dad\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/group-chat/createGroup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"group-chat",
+								"createGroup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Group",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"userName\": \"Putin\",\r\n    \"password\": \"123\",\r\n    \"fullName\": \"Vl Putin\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/group-chat/0b54ca86-4ecf-41ca-a614-bda3ed0838f1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"group-chat",
+								"0b54ca86-4ecf-41ca-a614-bda3ed0838f1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove User From Group",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ4MDYzMDcwLCJpYXQiOjE3NDgwNTk0NzAsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.ONSKGGkJP34DppmJ12u_mrsYOMBcCBEc4M-ozcc3-ynBQ14qVrFTJAXiqe0WRv20BR6pIrgJ6Gfown7JC9cQIA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "localhost:8080/api/group-chat/0b54ca86-4ecf-41ca-a614-bda3ed0838f1/usres/",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"group-chat",
+								"0b54ca86-4ecf-41ca-a614-bda3ed0838f1",
+								"usres",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add user to group chat",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ4MDYzMDcwLCJpYXQiOjE3NDgwNTk0NzAsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.ONSKGGkJP34DppmJ12u_mrsYOMBcCBEc4M-ozcc3-ynBQ14qVrFTJAXiqe0WRv20BR6pIrgJ6Gfown7JC9cQIA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"memberIds\":[\"8269377b-ada7-422b-b719-eb713e0c6342\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/group-chat/757c800d-c992-42c5-a876-2cad50804551",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"group-chat",
+								"757c800d-c992-42c5-a876-2cad50804551"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Post",
+			"item": [
+				{
+					"name": "CreatePost",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTkzOTUzLCJpYXQiOjE3NDc5OTAzNTMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.zcJUptmAnDPSOUwMRRloheMpXTjo3cRHp_JNy2WKTnJG6EB6y7hFc-EuB1P_CRDuqOJtUXQxDaKUnnfFpjXmOA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"đây là bài post đầu tiên\",\r\n    \"image\":\"image1.png\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8080/api/post",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"post"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetPagingPost",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTkzOTUzLCJpYXQiOjE3NDc5OTAzNTMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.zcJUptmAnDPSOUwMRRloheMpXTjo3cRHp_JNy2WKTnJG6EB6y7hFc-EuB1P_CRDuqOJtUXQxDaKUnnfFpjXmOA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"đây là bài post đầu tiên\",\r\n    \"image\":\"image1.png\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/post?page=1",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"post"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdatePost",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTkzOTUzLCJpYXQiOjE3NDc5OTAzNTMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.zcJUptmAnDPSOUwMRRloheMpXTjo3cRHp_JNy2WKTnJG6EB6y7hFc-EuB1P_CRDuqOJtUXQxDaKUnnfFpjXmOA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"đây là bài post đầu tiên\",\r\n    \"image\":\"image1.png\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/post/",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"post",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Post",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiM2VmZTlkZDYtNzU2Ni00ZGFjLWIzNzQtNTlmOTdlY2YwNDEzIiwiZXhwIjoxNzQ3OTkzOTUzLCJpYXQiOjE3NDc5OTAzNTMsInNjb3BlIjoiUk9MRV9BRE1JTiBDUkVBVEVfREFUQSJ9.zcJUptmAnDPSOUwMRRloheMpXTjo3cRHp_JNy2WKTnJG6EB6y7hFc-EuB1P_CRDuqOJtUXQxDaKUnnfFpjXmOA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/api/post/c362d87c-0620-4e5c-849c-ca3a2b5e6632",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"post",
+								"c362d87c-0620-4e5c-849c-ca3a2b5e6632"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SearchPost",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJrb2lpIiwic3ViIjoiODI2OTM3N2ItYWRhNy00MjJiLWI3MTktZWI3MTNlMGM2MzQyIiwiZXhwIjoxNzQ4MDYxMjAxLCJpYXQiOjE3NDgwNTc2MDEsInNjb3BlIjoiUk9MRV9WRVJJRklFRF9VU0VSIENSRUFURV9QT1NUIn0.nJiYv3OgUq8ETJSi-dWYXdWPx0x0F3kquxYbXnlNB1X59ikx6adYMX2NXOLg3m3fMPp_PFjcU_VyyXlTh7SZvg",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\":\"đây là bài post đầu tiên\",\r\n    \"image\":\"image1.png\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/post/search?content=đây",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"post",
+								"search"
+							],
+							"query": [
+								{
+									"key": "content",
+									"value": "đây"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

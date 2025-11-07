@@ -21,12 +21,12 @@ public class ChatMessage {
     LocalDateTime sentAt;
 
     //1 tin nhan thuoc ve 1 group chat
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "group_id")
     GroupChat groupChat;
 
     //1 tin nhan thuoc ve 1 user
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "sender_id")
     User senderId;
 

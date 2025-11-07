@@ -15,6 +15,6 @@ public class ChatMessageResponse {
     String id;
     String content;
     LocalDateTime sentAt;
-    String groupId;
-    String senderId;
+    String username;
+    String groupChatId;
 }

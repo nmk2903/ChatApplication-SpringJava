@@ -2,13 +2,14 @@ package com.ChatApp.ChatApplicationProject.entity;
 
 import com.ChatApp.ChatApplicationProject.entity.ChatModel.ChatMessage;
 import com.ChatApp.ChatApplicationProject.entity.ChatModel.GroupChatMember;
+import com.ChatApp.ChatApplicationProject.entity.PostModel.Post;
 import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -33,9 +34,13 @@ public class User {
 
     //1 user gui nhieu tin nhan
     @OneToMany(mappedBy = "senderId", cascade = CascadeType.ALL)
-    Set<ChatMessage> messages;
+    List<ChatMessage> messages;
 
     //1 user la thanh vien cua nhieu group
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    Set<GroupChatMember> groupChatMembers;
+    List<GroupChatMember> groupChatMembers;
+
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
+    List<Post> posts;
+
 }

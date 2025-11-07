@@ -84,11 +84,11 @@ public class AuthService {
                 .build();
     }
 
-    private String generateToken(User u) {
+    protected String generateToken(User u) {
         JWSHeader header = new JWSHeader(JWSAlgorithm.HS512);
 
         JWTClaimsSet jwtClaimsSet = new JWTClaimsSet.Builder()
-                .subject(u.getUsername())
+                .subject(u.getId())
                 .issuer("koii")
                 .issueTime(new Date())
                 .expirationTime(new Date(

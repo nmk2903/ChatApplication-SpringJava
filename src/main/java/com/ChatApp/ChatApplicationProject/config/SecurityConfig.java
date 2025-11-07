@@ -19,6 +19,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import javax.crypto.spec.SecretKeySpec;
 
+//https://docs.spring.io/spring-security/reference/servlet/architecture.html
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -36,15 +38,17 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 //.cors(cors -> cors.configure(httpSecurity))
                 .authorizeHttpRequests(request ->
-                request
-                        .requestMatchers("/ws/**", "/ws/info/**", "/topic/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, PUBLIC_URL).permitAll()
-                        .anyRequest().authenticated());
+                        request
+                                .requestMatchers("/ws/**", "/ws/info/**", "/topic/**").permitAll()
+                                .requestMatchers(HttpMethod.POST, PUBLIC_URL).permitAll()
+                                .anyRequest().authenticated());
 
+
+        //Cau hinh cho cai @PreAuthorize("hasAuthority('CREATE_POST')")
         httpSecurity.oauth2ResourceServer(oauth2 ->
                 oauth2.jwt(jwtConfigurer ->
-                        jwtConfigurer.decoder(jwtDecoder())
-                                .jwtAuthenticationConverter(jwtAuthenticationConverter()))
+                                jwtConfigurer.decoder(jwtDecoder())
+                                        .jwtAuthenticationConverter(jwtAuthenticationConverter()))
                         .authenticationEntryPoint(new JwtAuthEntryPoint())
         );
 
@@ -55,7 +59,9 @@ public class SecurityConfig {
 
     //Override setting prefix theo y cua minh
     @Bean
-    JwtAuthenticationConverter jwtAuthenticationConverter(){
+    JwtAuthenticationConverter jwtAuthenticationConverter() {
+
+        //Build cai @PreAuthorize("hasAuthority('CREATE_POST')")
         JwtGrantedAuthoritiesConverter jwtGrantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
         jwtGrantedAuthoritiesConverter.setAuthorityPrefix("");
 

@@ -1,6 +1,6 @@
 package com.ChatApp.ChatApplicationProject.enums;
 
-public enum Role {
+public enum RoleEnum {
     ADMIN,
     USER,
 }

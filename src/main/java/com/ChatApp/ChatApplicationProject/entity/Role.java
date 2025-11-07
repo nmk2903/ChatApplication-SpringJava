@@ -20,5 +20,6 @@ public class Role {
     String description;
 
     @ManyToMany
+    @EqualsAndHashCode.Exclude
     Set<Permission> permissions;
 }

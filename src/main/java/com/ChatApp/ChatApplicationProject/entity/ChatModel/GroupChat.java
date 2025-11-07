@@ -6,7 +6,7 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -20,14 +20,15 @@ public class GroupChat {
     String id;
     String groupName;
     boolean isGroup;
+    LocalDateTime lastMessageTime;
 
     @CreatedDate
     LocalDateTime createdDate;
     //1 group chat co nhieu tin nhan, cascade se giup khi xoa group chat thi xoa message trong group chat
-    @OneToMany(mappedBy = "groupChat", cascade = CascadeType.ALL)
-    Set<ChatMessage> messages;
+    @OneToMany(mappedBy = "groupChat", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<ChatMessage> messages;
 
     //1 group chat co nhieu thanh vien
-    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL)
-    Set<GroupChatMember> members;
+    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<GroupChatMember> members;
 }

@@ -1,9 +1,11 @@
 package com.ChatApp.ChatApplicationProject.controller;
 
+import com.ChatApp.ChatApplicationProject.dto.request.AddRoleRequest;
 import com.ChatApp.ChatApplicationProject.dto.request.RoleRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.ApiResponse;
 import com.ChatApp.ChatApplicationProject.dto.response.RoleResponse;
-import com.ChatApp.ChatApplicationProject.service.RoleService;
+import com.ChatApp.ChatApplicationProject.dto.response.RoleResponseWithUserId;
+import com.ChatApp.ChatApplicationProject.service.IRoleService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +20,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class RoleController {
-    RoleService roleService;
+    IRoleService roleService;
 
     @PostMapping
     ApiResponse<RoleResponse>create(@RequestBody RoleRequest roleRequest){
@@ -39,5 +41,26 @@ public class RoleController {
     ApiResponse<Void> delete(@PathVariable String role){
         roleService.delete(role);
         return ApiResponse.<Void>builder().build();
+    }
+
+    @PutMapping()
+    ApiResponse<RoleResponse> updateRole( @RequestBody RoleRequest request) {
+        return ApiResponse.<RoleResponse>builder()
+                .result(roleService.update(request))
+                .build();
+    }
+
+    @PutMapping("/add-role-to-user")
+    ApiResponse<RoleResponseWithUserId> addRoleToUser(@RequestBody AddRoleRequest request) {
+        return ApiResponse.<RoleResponseWithUserId>builder()
+                .result(roleService.addRoleToUser(request))
+                .build();
+    }
+
+    @PutMapping("/remove-role-from-user")
+    ApiResponse<RoleResponseWithUserId> removeRoleFromUser(@RequestBody AddRoleRequest request) {
+        return ApiResponse.<RoleResponseWithUserId>builder()
+                .result(roleService.removeRoleFromUser(request))
+                .build();
     }
 }

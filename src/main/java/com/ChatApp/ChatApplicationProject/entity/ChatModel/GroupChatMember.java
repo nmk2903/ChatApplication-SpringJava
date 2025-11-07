@@ -16,11 +16,11 @@ public class GroupChatMember {
     @GeneratedValue(strategy = GenerationType.UUID)
     String id;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "user_id")
     User user;
 
-    @ManyToOne
+    @ManyToOne()
     @JoinColumn(name = "group_id")
     GroupChat group;
 }

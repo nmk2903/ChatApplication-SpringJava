@@ -4,8 +4,9 @@ import com.ChatApp.ChatApplicationProject.dto.request.UserCreateRequest;
 import com.ChatApp.ChatApplicationProject.dto.request.UserUpdateRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.UserResponse;
 import com.ChatApp.ChatApplicationProject.dto.response.UserSearchResponse;
+import com.ChatApp.ChatApplicationProject.entity.Role;
 import com.ChatApp.ChatApplicationProject.entity.User;
-import com.ChatApp.ChatApplicationProject.enums.Role;
+import com.ChatApp.ChatApplicationProject.enums.RoleEnum;
 import com.ChatApp.ChatApplicationProject.enums.UserStatus;
 import com.ChatApp.ChatApplicationProject.exception.AppException;
 import com.ChatApp.ChatApplicationProject.exception.ErrorCode;
@@ -16,7 +17,6 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -34,6 +35,7 @@ public class UserService {
     UserMapper userMapper;
     PasswordEncoder passwordEncoder;
     RoleRepository roleRepository;
+    AuthService authService;
 
     //Tạo user
     public UserResponse createUser(UserCreateRequest request) {
@@ -43,11 +45,12 @@ public class UserService {
         User u = userMapper.toUser(request);
         u.setPassword(passwordEncoder.encode(u.getPassword()));
 
-        HashSet<String> roles = new HashSet<>();
-        roles.add(Role.USER.name());
+        Role userRole = roleRepository.findByName(RoleEnum.USER.name());
 
         u.setStatus(UserStatus.ONLINE);
-        //u.setRoles(roles);
+        u.setRoles(Set.of(userRole));
+
+        var token = authService.generateToken(u);
 
         return userMapper.toUserResponse(userRepository.save(u));
     }
@@ -100,9 +103,9 @@ public class UserService {
     //Spring Sec: Khi mot request dang nhap thanh cong, thong tin se duoc luu tru trong SecurityContextHolder
     public UserResponse getInfo() {
         var context = SecurityContextHolder.getContext();
-        String name = context.getAuthentication().getName();
+        String id = context.getAuthentication().getName();
 
-        User u = userRepository.findByUsername(name)
+        User u = userRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_KHONG_TON_TAI));
 
         return userMapper.toUserResponse(u);

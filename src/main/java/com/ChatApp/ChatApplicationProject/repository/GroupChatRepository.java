@@ -7,7 +7,6 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Repository
@@ -34,4 +33,14 @@ WHERE g.isGroup = false
     WHERE m.user.id = :userId
 """)
     List<GroupChat> findGroupChatsByUserId(@Param("userId") String userId);
+
+    @Query("""
+    SELECT g FROM GroupChat g
+    JOIN g.members m
+    WHERE m.user.id = :userId
+    ORDER BY g.lastMessageTime DESC
+""")
+    List<GroupChat> findGroupChatsByUserIdSorted(@Param("userId") String userId);
+
+
 }

@@ -11,7 +11,6 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -37,7 +36,7 @@ public class WebSocketController {
                 .build();
     }
 
-    @MessageMapping("/disconnect") //Client gui toi /app/disconnect\
+//    @MessageMapping("/disconnect") //Client gui toi /app/disconnect\
     @SendTo("/topic/active")
     public ApiResponse<WebSocketResponse<UserSearchResponse>> disconnectUserHandle(String id){
         UserSearchResponse u = userService.userDisconnected(id);

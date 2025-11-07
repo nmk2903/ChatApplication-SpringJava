@@ -3,7 +3,8 @@ package com.ChatApp.ChatApplicationProject.controller;
 import com.ChatApp.ChatApplicationProject.dto.request.PermissionRequest;
 import com.ChatApp.ChatApplicationProject.dto.response.ApiResponse;
 import com.ChatApp.ChatApplicationProject.dto.response.PermissionResponse;
-import com.ChatApp.ChatApplicationProject.service.PermissionService;
+import com.ChatApp.ChatApplicationProject.service.IPermissionService;
+
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -18,7 +19,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class PermissionController {
-    PermissionService permissionService;
+    IPermissionService permissionService;
 
     @PostMapping
     ApiResponse<PermissionResponse>create(@RequestBody PermissionRequest permissionRequest){

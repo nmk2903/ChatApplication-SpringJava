@@ -11,6 +11,5 @@ import lombok.experimental.FieldDefaults;
 public class ChatMessageRequest {
     String senderId;
     String content;
-    String groupId;
-    String receiverId;
+    String groupChatId;
 }

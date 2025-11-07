@@ -1,0 +1,16 @@
+# Maven/Gradle
+target/
+build/
+.idea/
+*.iml
+
+# Compiled Java
+*.class
+
+# Logs
+*.log
+
+# Package Files
+*.jar
+*.war
+*.ear

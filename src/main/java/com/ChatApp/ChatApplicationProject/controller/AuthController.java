@@ -36,7 +36,7 @@ public class AuthController {
     }
 
     @PostMapping("/token")
-    ApiResponse<TokenResponse> login(@RequestBody TokenRequest request) throws ParseException, JOSEException {
+    ApiResponse<TokenResponse> checkToken(@RequestBody TokenRequest request) throws ParseException, JOSEException {
         var flag = authService.checkToken(request);
         return ApiResponse.<TokenResponse>builder()
                 .result(flag)

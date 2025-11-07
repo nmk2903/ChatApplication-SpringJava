@@ -15,5 +15,5 @@ public interface UserRepository extends JpaRepository<User, String> {
     Optional<User> findByUsername(String username);
     List<User> findByStatus(UserStatus status);
     List<User> findByFullNameContainingIgnoreCase(String fullName);
-
+    User findUserById(String id);
 }
